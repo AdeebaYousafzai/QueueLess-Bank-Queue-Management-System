@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess - Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">Q</span>
+            <span>QueueLess</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/register">Register</a>
+
+            <a href="/login">Login</a>
+
+            <!-- New Admin Login Option -->
+            <a href="{{ url_for('admin_login') }}">Admin Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Home Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tagline">SMART BANKING EXPERIENCE</span>
+
+            <h1>
+                Skip The Queue,<br>
+                Save Your Time
+            </h1>
+
+            <p>
+                QueueLess makes banking easier.
+                Book your service token online and
+                track your waiting position without
+                standing in long queues.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/register" class="primary-btn">
+                    Get Started
+                </a>
+
+                <a href="/login" class="secondary-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bank Illustration -->
+        <div class="hero-image">
+
+            <div class="bank-card">
+
+                <div class="bank-icon">🏦</div>
+
+                <h2>Welcome to QueueLess</h2>
+
+                <p>Smart Bank Queue Management</p>
+
+                <div class="queue-line"></div>
+                <div class="queue-line short"></div>
+                <div class="queue-line"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services">
+
+        <h2>Our Banking Services</h2>
+
+        <p>Choose your service and save your valuable time.</p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <span>👤</span>
+                <h3>Account Opening</h3>
+                <p>
+                    Get assistance with opening a new bank account.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span>💰</span>
+                <h3>Cash Deposit</h3>
+                <p>
+                    Deposit your cash without waiting in long queues.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <span>💳</span>
+                <h3>Loan Inquiry</h3>
+                <p>
+                    Get information about available loan services.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 QueueLess | Smart Bank Queue Management System
+        </p>
+
+    </footer>
+
+</body>
+</html>

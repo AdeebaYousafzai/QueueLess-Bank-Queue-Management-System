@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess - Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Q QueueLess</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="register-section">
+
+        <div class="register-card">
+
+            <h1>Create Account</h1>
+            <p>Register to manage your bank visits easily.</p>
+
+            <form action="/register" method="POST">
+
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                       placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Create password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password"
+                       placeholder="Confirm your password" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login">Login Here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

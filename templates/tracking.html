@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess - Queue Tracking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="tracking-page">
+
+    <!-- Navbar -->
+    <nav class="tracking-navbar">
+
+        <a href="/dashboard" class="tracking-logo">
+            QueueLess
+        </a>
+
+        <div class="tracking-user">
+            <i class="fa-regular fa-circle-user"></i>
+            <span>{{ user_name }}</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Tracking Content -->
+    <main class="tracking-container">
+
+        <h1>Queue Tracking</h1>
+
+        {% if token_number %}
+
+            <!-- Token Number Card -->
+            <div class="token-number-card">
+
+                <h2>Your Token Number Is</h2>
+
+                <div class="token-number">
+                    {{ token_number }}
+                </div>
+
+            </div>
+
+
+            <!-- Token Information -->
+            <div class="tracking-details">
+
+                <div class="tracking-row">
+                    <span>
+                        <i class="fa-solid fa-list"></i>
+                        Service
+                    </span>
+
+                    <strong>{{ service_name }}</strong>
+                </div>
+
+
+                <div class="tracking-row">
+                    <span>
+                        <i class="fa-solid fa-users"></i>
+                        Queue Position
+                    </span>
+
+                    <strong>{{ queue_position }}</strong>
+                </div>
+
+
+                <div class="tracking-row">
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Status
+                    </span>
+
+                    <strong class="token-status">
+                        {{ token_status }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- Refresh Button -->
+            <a href="/tracking" class="tracking-refresh-btn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </a>
+
+        {% else %}
+
+            <div class="no-token-card">
+
+                <i class="fa-solid fa-ticket"></i>
+
+                <h2>No Token Available</h2>
+
+                <p>You have not generated a token yet.</p>
+
+                <a href="/booking">Book a Token</a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

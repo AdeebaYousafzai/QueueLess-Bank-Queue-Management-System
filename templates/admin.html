@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess - Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- Top Navbar -->
+    <nav class="admin-navbar">
+
+        <div class="admin-logo">
+            <i class="fa-solid fa-building-columns"></i>
+            QueueLess
+        </div>
+
+        <div class="admin-user">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Admin</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Layout -->
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <a href="/admin" class="admin-nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/booking" class="admin-nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Book Token</span>
+            </a>
+
+            <a href="/tracking" class="admin-nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Track Queue</span>
+            </a>
+
+            <a href="/dashboard" class="admin-nav-link">
+                <i class="fa-solid fa-receipt"></i>
+                <span>My Token</span>
+            </a>
+
+            <a href="/logout" class="admin-nav-link admin-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-content">
+
+            <div class="admin-heading">
+                <h1>Admin Panel</h1>
+                <p>Manage bank queue</p>
+            </div>
+
+
+            <!-- Summary Cards -->
+            <div class="admin-stats">
+
+                <div class="admin-stat-card customers-card">
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <h2>{{ total_customers }}</h2>
+                    <p>Total Customer</p>
+                </div>
+
+
+                <div class="admin-stat-card waiting-card">
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <h2>{{ in_queue }}</h2>
+                    <p>In Queue</p>
+                </div>
+
+
+                <div class="admin-stat-card completed-card">
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <h2>{{ completed }}</h2>
+                    <p>Completed</p>
+                </div>
+
+            </div>
+
+
+            <!-- Recent Tokens -->
+            <section class="recent-token-section">
+
+                <h2>Recent Token</h2>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th># Token</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for token in recent_tokens %}
+
+                            <tr>
+                                <td>
+                                    <strong>{{ token[0] }}</strong>
+                                </td>
+
+                                <td>{{ token[1] }}</td>
+
+                                <td>
+                                    <span class="status-badge
+                                        {% if token[2] == 'Waiting' %}
+                                            status-waiting
+                                        {% elif token[2] == 'Completed' %}
+                                            status-completed
+                                        {% else %}
+                                            status-other
+                                        {% endif %}">
+                                        {{ token[2] }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="admin-action-text">—</span>
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="4" class="empty-table">
+                                    No tokens available yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

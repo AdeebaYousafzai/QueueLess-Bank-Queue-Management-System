@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess - Token Booking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="booking-page">
+
+    <!-- Navbar -->
+    <nav class="booking-navbar">
+
+        <div class="booking-logo">
+            QueueLess
+        </div>
+
+        <div class="booking-user">
+            <i class="fa-regular fa-circle-user"></i>
+            <span>{{ user_name or 'Customer' }}</span>
+        </div>
+
+    </nav>
+
+
+    <div class="booking-container">
+
+        <!-- Sidebar -->
+        <aside class="booking-sidebar">
+
+            <a href="/dashboard" class="booking-sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/booking" class="booking-sidebar-link active">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Book Token</span>
+            </a>
+
+            <a href="/tracking" class="booking-sidebar-link">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Track Queue</span>
+            </a>
+
+            <a href="/my-token" class="booking-sidebar-link">
+                <i class="fa-solid fa-ticket-simple"></i>
+                <span>My Token</span>
+            </a>
+
+            <a href="/profile" class="booking-sidebar-link">
+                <i class="fa-regular fa-circle-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="/logout" class="booking-sidebar-link booking-logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="booking-content">
+
+            <h1>Select Service</h1>
+
+            <form action="/booking" method="POST">
+
+                <div class="service-options">
+
+                    <!-- Account Opening -->
+                    <label class="service-card">
+
+                        <input type="radio"
+                               name="service"
+                               value="Account Opening"
+                               required>
+
+                        <i class="fa-regular fa-circle-user service-icon"></i>
+
+                        <span>Account Opening</span>
+
+                    </label>
+
+
+                    <!-- Cash Deposit -->
+                    <label class="service-card">
+
+                        <input type="radio"
+                               name="service"
+                               value="Cash Deposit">
+
+                        <i class="fa-solid fa-money-bill-transfer service-icon"></i>
+
+                        <span>Cash Deposit</span>
+
+                    </label>
+
+
+                    <!-- Loan Inquiry -->
+                    <label class="service-card">
+
+                        <input type="radio"
+                               name="service"
+                               value="Loan Inquiry">
+
+                        <i class="fa-regular fa-file-lines service-icon"></i>
+
+                        <span>Loan Inquiry</span>
+
+                    </label>
+
+                </div>
+
+
+                <button type="submit" class="generate-token-btn">
+                    Generate Token
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

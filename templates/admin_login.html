@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - QueueLess</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-login-page">
+
+    <div class="admin-login-container">
+
+        <div class="admin-login-card">
+
+            <div class="admin-login-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p class="admin-login-subtitle">
+                Welcome back! Login to access your dashboard.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="admin-flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="admin-form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter admin email"
+                        required>
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter password"
+                        required>
+                </div>
+
+                <button type="submit" class="admin-login-button">
+                    Login as Admin
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('home') }}" class="admin-back-link">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+
+</body>
+</html>
